@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>History</h1>
+{% if rows %}
+<div class="row between">
+  <p class="lead">Last {{ rows|length }} message{{ "s" if rows|length != 1 }} you checked.</p>
+  <form method="post" action="{{ url_for('clear_history') }}"><button class="ghost" type="submit">Clear history</button></form>
+</div>
+<div class="scroll">
+<table class="hist">
+  <tr><th>Message</th><th>Result</th><th>Spam score</th><th>Model</th><th>Checked</th></tr>
+  {% for r in rows %}
+  <tr><td class="msg">{{ r.message }}</td><td><span class="tag {{ r.label|lower }}">{{ r.label }}</span></td>
+  <td>{{ "%.1f"|format(r.score*100) }}%</td><td>{{ r.model }}</td><td>{{ r.created }}</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p class="lead">Nothing here yet. Check a message and it will appear in this list.</p>
+<a class="btnlink" href="{{ url_for('predict') }}">Check a message</a>
+{% endif %}
+{% endblock %}

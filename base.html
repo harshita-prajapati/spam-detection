@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Spam Detector{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('predict') }}">Spam<span>/</span>Ham</a>
+  <nav>
+    <a href="{{ url_for('predict') }}" {% if page=='predict' %}aria-current="page"{% endif %}>Check a message</a>
+    <a href="{{ url_for('dashboard') }}" {% if page=='dashboard' %}aria-current="page"{% endif %}>Dataset</a>
+    <a href="{{ url_for('compare') }}" {% if page=='compare' %}aria-current="page"{% endif %}>Model comparison</a>
+    <a href="{{ url_for('history') }}" {% if page=='history' %}aria-current="page"{% endif %}>History</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
