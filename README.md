@@ -1,3 +1,5 @@
+[Live Demo](https://spam-detection-y1ie.onrender.com/)
+
 # Spam Detection using Machine Learning
 
 Email/SMS spam detection using **Random Forest, SVM, Naive Bayes** and a **Soft Voting Ensemble**, with a **Flask web app**.
