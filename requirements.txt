@@ -3,3 +3,4 @@ matplotlib
 seaborn
 scikit-learn
 flask
+gunicorn
