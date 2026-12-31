@@ -17,12 +17,12 @@ Python, pandas, scikit-learn, matplotlib, seaborn, Flask
 
 ## Files
 - `IN.PRO.py` : main code (training, evaluation, plots)
-- `spam.csv` : dataset (v1 = label, v2 = message text)
+- `spam.db` : SQLite database (v1 = label, v2 = message text)
 - `app.py`, `model.py`, `templates/`, `static/` : Flask web app
 
 ## How to Run the Script
 1. Install libraries: `pip install pandas matplotlib seaborn scikit-learn`
-2. Keep `spam.csv` in the same folder as the code
+2. Keep `spam.db` in the same folder as the code
 3. Run: `python IN.PRO.py`
 
 ## How to Run the Web App
