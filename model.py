@@ -1,7 +1,8 @@
-"""Models: same data split, TF-IDF and classifiers as IN_PRO.py (nothing changed)."""
 import os
 import warnings
+
 warnings.filterwarnings("ignore")
+
 import joblib
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -25,6 +26,7 @@ def train():
     X_train_text, X_test_text, y_train, y_test = train_test_split(
         df["Text"], y, test_size=0.2, random_state=42, stratify=y
     )
+
     vectorizer = TfidfVectorizer(max_features=3000, stop_words="english")
     X_train = vectorizer.fit_transform(X_train_text)
     X_test = vectorizer.transform(X_test_text)
@@ -62,7 +64,5 @@ def train():
         },
         "csv_mtime": os.path.getmtime(CSV),
     }
-
-
 def load_or_train():
     return joblib.load(CACHE)
