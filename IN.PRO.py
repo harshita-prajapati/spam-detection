@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import sqlite3
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -12,7 +13,9 @@ import warnings; warnings.filterwarnings("ignore")
 
 
 # --- 1. Load & Prepare Data ---
-df = pd.read_csv("spam.csv", encoding="latin-1")
+con = sqlite3.connect("spam.db")
+df = pd.read_sql("SELECT v1, v2 FROM messages", con)
+con.close()
 df = df[["v1","v2"]].rename(columns={"v1":"Label","v2":"Text"})
 df["Label"] = df["Label"].map({"ham":0, "spam":1})
 print(f"Dataset: {len(df)} rows | Ham: {(df.Label==0).sum()} | Spam: {(df.Label==1).sum()}")
