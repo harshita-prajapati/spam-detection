@@ -34,7 +34,7 @@ Python, pandas, scikit-learn, matplotlib, seaborn, Flask
 
 ![Prediction page](predict.png)
 ![Prediction result](predict-msg.png)
-![Dataset](dashboard%20%282%29.png)
+![Dataset](dataset.png)
 ![Model comparison](model-comparison.png)
 ![Model comparison graph](model-comparison1.png)
 ![History](history.png)
