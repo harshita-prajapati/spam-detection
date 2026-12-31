@@ -65,15 +65,4 @@ def train():
 
 
 def load_or_train():
-    """Training is quick, but the result is still cached after the first run."""
-    if os.path.exists(CACHE):
-        try:
-            bundle = joblib.load(CACHE)
-            if bundle.get("csv_mtime") == os.path.getmtime(CSV):
-                return bundle
-        except Exception:
-            pass
-    print("Training models (first run only, a few seconds) ...", flush=True)
-    bundle = train()
-    joblib.dump(bundle, CACHE)
-    return bundle
+    return joblib.load(CACHE)
