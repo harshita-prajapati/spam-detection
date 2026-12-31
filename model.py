@@ -1,4 +1,5 @@
 import os
+import sqlite3
 import warnings
 
 warnings.filterwarnings("ignore")
@@ -13,12 +14,15 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-CSV = os.path.join(BASE, "spam.csv")
+DB = os.path.join(BASE, "spam.db")
 CACHE = os.path.join(BASE, "model_cache.joblib")
 
 
 def train():
-    df = pd.read_csv(CSV, encoding="latin-1")
+    con = sqlite3.connect(DB)
+    df = pd.read_sql("SELECT v1, v2 FROM messages", con)
+    con.close()
+
     df = df[["v1", "v2"]].rename(columns={"v1": "Label", "v2": "Text"})
     df["Label"] = df["Label"].map({"ham": 0, "spam": 1})
 
@@ -62,7 +66,14 @@ def train():
             "train": len(y_train),
             "test": len(y_test),
         },
-        "csv_mtime": os.path.getmtime(CSV),
+        "db_mtime": os.path.getmtime(DB),
     }
+
+
 def load_or_train():
     return joblib.load(CACHE)
+
+
+if __name__ == "__main__":
+    joblib.dump(train(), CACHE)
+    print("Model save thai gayu")
