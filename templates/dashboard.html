@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Dataset</h1>
-<p class="lead">The SMS collection the models learn from (spam.csv).</p>
+<p class="lead">The SMS collection the models learn from (SQLite database).</p>
 {% set sp = s.spam / s.total * 100 %}
 <div class="stats">
   <div><b>{{ "{:,}".format(s.total) }}</b><span>messages in total</span></div>
